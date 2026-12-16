@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUE Fresh Start Spin</title>
+<meta name="claude:search" content="A new-year spin-the-wheel promo game for a chiropractic clinic. Visitors spin a pink and navy prize wheel once, get a prize and a claim code, then tap a button that opens WhatsApp with the prize pre-typed to book a visit. Also known as a prize wheel, lucky draw or wheel of fortune promo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pink:#ed1a78;--navy:#0a4769;--grey:#c2c7c8;--bg:light-dark(#fff,#071e2c);--ink:light-dark(#0a2233,#f3f6f8);--soft:light-dark(#fdeaf3,#0d3047)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.btn{font-family:Outfit,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--navy);color:#fff;padding:28px 16px 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,#ed1a7855 0 6px,transparent 7px),radial-gradient(circle at 85% 12%,#ffffff40 0 4px,transparent 5px),radial-gradient(circle at 70% 80%,#ed1a7840 0 8px,transparent 9px),radial-gradient(circle at 25% 85%,#ffffff30 0 5px,transparent 6px),radial-gradient(circle at 92% 55%,#ed1a7866 0 5px,transparent 6px);pointer-events:none}
+.wrap{max-width:560px;margin:0 auto;text-align:center;position:relative}
+.brand{font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.02em;font-size:15px;opacity:.9}
+.brand b{color:var(--pink)}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:10px 0 8px;font-weight:800}
+.lead{margin:0 auto 22px;max-width:30em;opacity:.9}
+.draft{display:inline-block;background:#fff3;border:1px dashed #fff8;border-radius:8px;padding:4px 10px;font-size:13px;margin-bottom:16px}
+.stage{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;background:var(--pink);padding:10px;box-shadow:0 14px 40px #0006}
+#wheel{width:100%;height:100%;border-radius:50%;display:block;transition:transform 5.2s cubic-bezier(.12,.8,.12,1)}
+.hub{position:absolute;inset:39%;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:800 clamp(16px,4.5vw,22px) Outfit,sans-serif;box-shadow:0 4px 14px #0005;border:5px solid var(--navy)}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 3px #0006);z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border:0;border-radius:999px;font-size:19px;font-weight:700;cursor:pointer;text-decoration:none}
+.spin{margin-top:26px;background:var(--pink);color:#fff;box-shadow:0 6px 0 #a50f53}
+.spin:active{transform:translateY(3px);box-shadow:0 3px 0 #a50f53}
+.spin:disabled{opacity:.55;cursor:default}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{font-size:13px;opacity:.75;margin-top:12px}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div class="brand">TRUE <b>Chiropractic</b></div>
+    <h1>Fresh Start Spin</h1>
+    <p class="lead">New year, better you. Start 2027 by looking after the body that carries you through everything. Give the wheel one spin, and we'll save your treat for your visit.</p>
+    <div class="draft" id="draft">Sample prizes. Set the real ones before sharing.</div>
+    <div class="stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="ring"><canvas id="wheel" width="760" height="760" aria-label="Prize wheel" role="img"></canvas></div>
+      <div class="hub">TRUE</div>
+    </div>
+    <button class="btn spin" id="spinBtn" type="button">Spin the wheel</button>
+    <p class="note" id="spinNote">One spin per person.</p>
+  </div>
+</section>
+
+<style>
+.result{padding:32px 16px 40px;background:var(--soft)}
+.card{max-width:520px;margin:0 auto;background:var(--bg);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 10px 30px #0a476920}
+.card h2{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:4px 0 6px;color:var(--pink)}
+.code{display:inline-block;font:700 22px/1 Outfit,sans-serif;letter-spacing:.08em;border:2px dashed var(--navy);border-radius:12px;padding:12px 18px;margin:10px 0 18px;color:var(--ink)}
+:root[data-theme=dark] .code{border-color:var(--grey)}
+.wa{background:#25d366;color:#05301a;width:100%;max-width:360px}
+.copy{background:transparent;color:var(--ink);border:2px solid var(--grey);font-size:16px;min-height:44px;margin-top:10px}
+.small{font-size:13px;opacity:.75;margin-top:14px}
+.hidden{display:none}
+</style>
+<section class="result hidden" id="result" aria-live="polite">
+  <div class="card">
+    <div>Your fresh-start treat</div>
+    <h2 id="prize"></h2>
+    <div class="code" id="code"></div>
+    <div><a class="btn wa" id="waBtn" href="#">Claim on WhatsApp</a></div>
+    <button class="btn copy" id="copyBtn" type="button">Copy my code</button>
+    <p class="small">Tap "Claim on WhatsApp" and send the message. We'll help you pick a clinic and a slot. WhatsApp: +65 8180 8960</p>
+  </div>
+</section>
+
+<style>
+.terms{padding:24px 16px 36px;font-size:13px;opacity:.85}
+.terms div{max-width:560px;margin:0 auto}
+.terms h3{font:700 15px Outfit,sans-serif;margin:0 0 6px}
+.terms ul{margin:0;padding-left:18px}
+.terms a{color:var(--pink)}
+</style>
+<footer class="terms">
+  <div>
+    <h3>Terms</h3>
+    <ul id="terms"></ul>
+    <p><a href="https://www.truechiropractic.com.sg/">truechiropractic.com.sg</a></p>
+  </div>
+</footer>
+
+<script>
+{
+// ===== EDIT THESE =====
+const CONFIG = {
+  draft: true,                 // set to false once prizes are final
+  whatsapp: "6581808960",      // TRUE WhatsApp number, no + or spaces
+  start: "2026-12-26",         // first day people can spin (YYYY-MM-DD)
+  end: "2027-01-29",           // last day people can spin (YYYY-MM-DD)
+  startDate: "26 December 2026",
+  endDate: "29 January 2027",  // last day to spin and to use the treat
+  terms: [
+    "Spins are open from START_DATE to END_DATE.",
+    "One spin and one treat per person.",
+    "Treat must be used by END_DATE at Ang Mo Kio, Bukit Timah or Tanjong Pagar.",
+    "Show your code when you visit. Not exchangeable for cash, and can't be combined with other offers.",
+    "TRUE Chiropractic may change or end this promotion at any time."
+  ],
+  // weight = how often a prize lands (bigger = more often)
+  prizes: [
+    { label: "S$10 off your visit",   weight: 30, color: "#ed1a78" },
+    { label: "Free posture check",    weight: 20, color: "#0a4769" },
+    { label: "S$20 off your visit",   weight: 10, color: "#f45a9e" },
+    { label: "Free add-on therapy",   weight: 10, color: "#155f88" },
+    { label: "S$5 off your visit",    weight: 25, color: "#c2155f" },
+    { label: "Mystery gift",          weight: 5,  color: "#2c7aa6" }
+  ]
+};
+// ======================
+
+const KEY = "true-spin-fresh27";
+const $ = id => document.getElementById(id);
+const P = CONFIG.prizes, N = P.length, seg = 360 / N;
+const cv = $("wheel"), cx = cv.getContext("2d");
+let state = { prize: null, code: null, angle: 0 };
+
+function draw(){
+  const r = cv.width / 2;
+  cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach((p,i) => {
+    const a0 = (i*seg - 90 - seg/2) * Math.PI/180, a1 = a0 + seg*Math.PI/180;
+    cx.beginPath(); cx.moveTo(r,r); cx.arc(r,r,r,a0,a1); cx.closePath();
+    cx.fillStyle = p.color; cx.fill();
+    cx.strokeStyle = "#fff"; cx.lineWidth = 4; cx.stroke();
+    cx.save(); cx.translate(r,r); cx.rotate((i*seg - 90) * Math.PI/180);
+    cx.fillStyle = "#fff"; cx.textAlign = "right"; cx.textBaseline = "middle";
+    cx.font = "700 34px Outfit, sans-serif";
+    const words = p.label.split(" "), mid = Math.ceil(words.length/2);
+    const l1 = words.slice(0,mid).join(" "), l2 = words.slice(mid).join(" ");
+    if (l2){ cx.fillText(l1, r-34, -20); cx.fillText(l2, r-34, 20); }
+    else cx.fillText(l1, r-34, 0);
+    cx.restore();
+  });
+}
+
+function pick(){
+  const total = P.reduce((s,p)=>s+p.weight,0);
+  let n = Math.random()*total;
+  for (let i=0;i<N;i++){ n -= P[i].weight; if (n < 0) return i; }
+  return N-1;
+}
+
+function makeCode(){
+  const c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let s = ""; for (let i=0;i<5;i++) s += c[Math.floor(Math.random()*c.length)];
+  return "TRUE-" + s;
+}
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } }
+
+function showResult(){
+  $("prize").textContent = state.prize;
+  $("code").textContent = state.code;
+  const msg = `Hi TRUE! SPIN-WIN 🎉 I won: ${state.prize} | Code: ${state.code}`;
+  $("waBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  $("result").classList.remove("hidden");
+  $("spinBtn").disabled = true;
+  $("spinBtn").textContent = "Spin used";
+  $("spinNote").textContent = "You've had your spin. Your prize is below.";
+}
+
+function spin(){
+  if (state.prize || notOpen || closed) return;
+  $("spinBtn").disabled = true;
+  const i = pick();
+  const jitter = (Math.random()-.5) * seg * .6;
+  const target = 360*6 + (360 - i*seg) + jitter;
+  state.angle = target;
+  cv.style.transform = `rotate(${target}deg)`;
+  const done = () => {
+    state.prize = P[i].label; state.code = makeCode(); save(); showResult();
+    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) done(); else setTimeout(done, 5300);
+}
+
+$("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(state.code); $("copyBtn").textContent = "Copied!"; }
+  catch(e){ $("copyBtn").textContent = state.code; }
+});
+$("spinBtn").addEventListener("click", spin);
+
+$("draft").classList.toggle("hidden", !CONFIG.draft);
+$("terms").innerHTML = CONFIG.terms.map(t => `<li>${t.replace("START_DATE", CONFIG.startDate).replace(/END_DATE/g, CONFIG.endDate)}</li>`).join("");
+const now = new Date(), pad = n => String(n).padStart(2, "0");
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const notOpen = today < CONFIG.start, closed = today > CONFIG.end;
+
+function start(d){
+  if (notOpen || closed){
+    $("spinBtn").disabled = true;
+    $("spinBtn").textContent = notOpen ? `Opens ${CONFIG.startDate.replace(/ \d{4}$/, "")}` : "Promo has ended";
+    $("spinNote").textContent = notOpen ? `Spins open on ${CONFIG.startDate}. Come back then!` : `Thanks for stopping by! This promo ended on ${CONFIG.endDate}.`;
+  }
+  const saved = (d && d.prize) ? d : load();
+  if (saved && saved.prize){
+    state = saved;
+    cv.style.transition = "none";
+    cv.style.transform = `rotate(${state.angle||0}deg)`;
+    showResult();
+  }
+}
+window.claude?.hot?.snapshot(() => state);
+document.fonts?.ready.then(draw); draw();
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
