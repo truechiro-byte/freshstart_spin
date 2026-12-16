@@ -95,7 +95,7 @@ h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:10px 0 8px;font-weight
 {
 // ===== EDIT THESE =====
 const CONFIG = {
-  draft: true,                 // set to false once prizes are final
+  draft: false,                // set to true to show the "sample prizes" note
   whatsapp: "6581808960",      // TRUE WhatsApp number, no + or spaces
   start: "2026-12-26",         // first day people can spin (YYYY-MM-DD)
   end: "2027-01-29",           // last day people can spin (YYYY-MM-DD)
@@ -105,17 +105,19 @@ const CONFIG = {
     "Spins are open from START_DATE to END_DATE.",
     "One spin and one treat per person.",
     "Treat must be used by END_DATE at Ang Mo Kio, Bukit Timah or Tanjong Pagar.",
+    "Free chiro consult + examination is limited to the first 2 claims. If both are taken, our team will offer you another treat.",
+    "Mystery gift is one of: a neck pillow, S$10 off a sports massage, a free posture exam, or S$150 off your first corrective plan, revealed at your visit.",
     "Show your code when you visit. Not exchangeable for cash, and can't be combined with other offers.",
     "TRUE Chiropractic may change or end this promotion at any time."
   ],
   // weight = how often a prize lands (bigger = more often)
   prizes: [
-    { label: "S$10 off your visit",   weight: 30, color: "#ed1a78" },
-    { label: "Free posture check",    weight: 20, color: "#0a4769" },
-    { label: "S$20 off your visit",   weight: 10, color: "#f45a9e" },
-    { label: "Free add-on therapy",   weight: 10, color: "#155f88" },
-    { label: "S$5 off your visit",    weight: 25, color: "#c2155f" },
-    { label: "Mystery gift",          weight: 5,  color: "#2c7aa6" }
+    { label: "S$10 off your first visit",             wheel: ["S$10 off", "first visit"],      weight: 30, color: "#ed1a78" },
+    { label: "Free posture examination",              wheel: ["Free posture", "exam"],         weight: 20, color: "#0a4769" },
+    { label: "S$15 off your first visit",             wheel: ["S$15 off", "first visit"],      weight: 20, color: "#f45a9e" },
+    { label: "S$100 off your first corrective plan",  wheel: ["S$100 off", "corrective plan"], weight: 15, color: "#155f88" },
+    { label: "Mystery gift",                          wheel: ["Mystery", "gift"],              weight: 13, color: "#c2155f" },
+    { label: "Free chiro consult + examination",      wheel: ["Free chiro", "consult + exam"], weight: 2,  color: "#2c7aa6" }
   ]
 };
 // ======================
@@ -136,9 +138,9 @@ function draw(){
     cx.strokeStyle = "#fff"; cx.lineWidth = 4; cx.stroke();
     cx.save(); cx.translate(r,r); cx.rotate((i*seg - 90) * Math.PI/180);
     cx.fillStyle = "#fff"; cx.textAlign = "right"; cx.textBaseline = "middle";
-    cx.font = "700 34px Outfit, sans-serif";
+    cx.font = "700 30px Outfit, sans-serif";
     const words = p.label.split(" "), mid = Math.ceil(words.length/2);
-    const l1 = words.slice(0,mid).join(" "), l2 = words.slice(mid).join(" ");
+    const [l1, l2] = p.wheel || [words.slice(0,mid).join(" "), words.slice(mid).join(" ")];
     if (l2){ cx.fillText(l1, r-34, -20); cx.fillText(l2, r-34, 20); }
     else cx.fillText(l1, r-34, 0);
     cx.restore();
